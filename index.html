@@ -4,56 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Fun Talking With You™ · Three app demos</title>
+<title>Fun Talking With You™ · Three mobile app demos</title>
 <link rel="icon" href="heart.svg">
-<link rel="stylesheet" href="style.css">
-<style>
-body{background:#fff9f4}
-main{padding:clamp(20px,4vh,48px) 18px 34px;text-align:center;margin:auto;max-width:1200px}
-h1{font-size:clamp(28px,4vw,48px);line-height:1.15;letter-spacing:-.04em}
-p{color:var(--sub);margin:10px 0 24px;font-size:16px}
-section{display:flex;gap:clamp(18px,3vw,45px);justify-content:center}
-a{display:block;text-decoration:none;width:min(30%,max(252px,32vh));max-width:350px;min-width:0}
-.preview{container-type:inline-size;display:block;aspect-ratio:1/2;overflow:hidden;box-shadow:0 15px 38px #6a18321c;outline:5px solid #301c25;position:relative;margin:6px 6px 22px;transition:transform .25s}
-.preview{border-radius:clamp(23px,2vw,32px)}
-iframe{position:absolute;left:0;top:0;border:none;width:390px;height:780px;pointer-events:none;transform-origin:top left;transform:scale(.65)}
-a strong{font-size:21px;display:flex;justify-content:center;align-items:center;gap:9px;font-weight:700;letter-spacing:-.03em}
-a svg{width:19px;color:var(--pop)}
-a span:last-child{display:block;font-size:15px;color:var(--sub);margin-top:4px}
-@media(hover:hover){a:hover .preview{transform:translateY(-5px)}a:hover strong{color:var(--pop)}}
-@media(max-width:740px){
- section{flex-direction:column;align-items:center;gap:34px}
- a{width:min(100%,450px);display:grid;grid-template-columns:44% 1fr;column-gap:20px;text-align:left}
- .preview{grid-row:span 2;margin:5px;outline-width:3px;border-radius:17px}
- a strong{align-self:end;justify-content:flex-start}
- p{font-size:15px}
-}
-</style>
+<link rel="stylesheet" href="device.css">
+<script defer src="device.js"></script>
 </head>
-<body>
+<body class="gallery">
 <main>
 <h1>Fun Talking <em>With You</em><sup>™</sup></h1>
-<p>Try three ways to start a conversation. Tap a preview to play.</p>
-<section aria-label="App demos">
-<a href="classic/">
-<span class="preview" inert><iframe title="Classic preview" src="classic/?preview" tabindex="-1" aria-hidden="true"></iframe></span>
-<strong>Classic<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M6 4h14v14"/></svg></strong>
-<span>Start with the deck cover</span></a>
-<a href="instant/">
-<span class="preview" inert><iframe title="Instant preview" src="instant/?preview" tabindex="-1" aria-hidden="true"></iframe></span>
-<strong>Instant<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M6 4h14v14"/></svg></strong>
-<span>Jump into 5 free questions</span></a>
-<a href="moonlight/">
-<span class="preview" inert><iframe title="Moonlight preview" src="moonlight/?preview" tabindex="-1" aria-hidden="true"></iframe></span>
-<strong>Moonlight<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M6 4h14v14"/></svg></strong>
-<span>Explore all 50 questions</span></a>
+<p>Play inside each phone or select a name to open one on its own.</p>
+<nav aria-label="Choose a demo">
+<button data-show="classic">Classic</button>
+<button data-show="instant">Instant</button>
+<button data-show="moonlight">Moonlight</button>
+</nav>
+<section aria-label="Interactive mobile demos">
+<div data-mode="classic">
+<a href="classic/" aria-label="Open Classic on its own">Classic<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M6 4h14v14"/></svg></a>
+</div>
+<div data-mode="instant">
+<a href="instant/" aria-label="Open Instant on its own">Instant<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M6 4h14v14"/></svg></a>
+</div>
+<div data-mode="moonlight">
+<a href="moonlight/" aria-label="Open Moonlight on its own">Moonlight<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 20 4M6 4h14v14"/></svg></a>
+</div>
 </section>
+<noscript>Enable JavaScript to try the demos.</noscript>
 </main>
-<script>
-const resize = new ResizeObserver(items => items.forEach(({target,contentRect}) => {
- target.firstElementChild.style.transform='scale('+contentRect.width/390+')';
-}));
-document.querySelectorAll('.preview').forEach(p=>resize.observe(p));
-</script>
-</body></html>
-
+</body>
+</html>

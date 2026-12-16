@@ -19,7 +19,21 @@ const art = `<img class="art" src="../art/${theme}.png" alt="" draggable="false"
 const brand = 'Fun Talking With You<sup>™</sup>';
 const storageKey='ftwy-sample-favorites-v1';
 let favorites = new Set();
-try { favorites = new Set(JSON.parse(localStorage.getItem(storageKey) || '[]')); } catch {}
+function loadFavorites(){
+  try { favorites = new Set(JSON.parse(localStorage.getItem(storageKey) || '[]')); } catch {}
+}
+loadFavorites();
+window.addEventListener('storage',event=>{
+  if(event.key!==storageKey)return;
+  loadFavorites();
+  const button=app.querySelector('[data-do="save"]');
+  if(button){
+    const saved=favorites.has(deck[position]);
+    button.setAttribute('aria-pressed',String(saved));
+    button.innerHTML=icon('heart',saved);
+  }
+  if(sheet.open && sheet.querySelector('h2').textContent==='Favorites')list(true);
+});
 let full = night, cover = classic, position = 0, noteTimer;
 function shuffle(cards) {
   for(let i=cards.length-1;i>0;i--){
@@ -165,4 +179,3 @@ app.addEventListener('pointerup',e=>{
   if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.4)act(dx<0?'next':'prev');
 });
 render();
-

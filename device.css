@@ -1,0 +1,57 @@
+@font-face{font-family:DM;src:url(fonts/dm-sans.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:Fraunces;src:url(fonts/fraunces.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:Fraunces;src:url(fonts/italic.woff2);font-weight:100 900;font-style:italic;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;font-family:DM,sans-serif;color:#541028;background:radial-gradient(ellipse at 50% 28%,#fffaf5,#faeee9 85%)}
+[hidden]{display:none!important}
+[data-mode]{width:min(410px,calc(100vw - 30px),max(295px,calc(48dvh - 18px)));container-type:inline-size}
+.phone{position:relative;isolation:isolate;width:100%;aspect-ratio:0.485;padding:3.1%;border-radius:15.1cqw;
+ background:linear-gradient(125deg,#e1dfde 0%,#716e6e 9%,#313032 22%,#999798 33%,#504f54 52%,#e2dede 74%,#4b494b 90%,#aba8a4);
+ box-shadow:inset 0 0 0 1px #484447,inset 0 0 2px 2px #f8f2ee85,0 2px 4px #2b162329,0 12px 20px -8px #230e1738,0 28px 46px -14px #35112436}
+.phone:before{content:"";position:absolute;inset:.97cqw;border-radius:14.25cqw;background:#0b0b0c;box-shadow:0 0 0 1px #1c1b1d;z-index:-1}
+.phone:after{content:"";position:absolute;top:21%;right:-.72cqw;width:.8cqw;height:14cqw;border-radius:0 2px 2px 0;background:linear-gradient(#b4b0ac,#535052 9%,#6d6a69 93%,#aea9a4);box-shadow:-100.65cqw -4cqw .2cqw #656061,-100.65cqw 13cqw .2cqw #656061}
+.display{height:100%;overflow:hidden;border-radius:12.2cqw;display:grid;grid-template-rows:11cqw 1fr 5.5cqw;background:#ffd2dc;color:#171113}
+[data-mode="instant"] .display{background:#ffafbb}
+[data-mode="moonlight"] .display{background:#2c1838;color:#fff5eb}
+.status{display:flex;justify-content:space-between;align-items:center;padding:1.7cqw 7.6cqw 0 11.25cqw;font:700 3.85cqw/1 DM,sans-serif;letter-spacing:-.02em;position:relative;user-select:none}
+.status svg{width:17.6cqw;height:auto}
+.status i{position:absolute;left:50%;transform:translateX(-50%);width:29cqw;height:8cqw;border-radius:6cqw;background:#050506}
+.status i:after{content:"";position:absolute;right:2.6cqw;top:2.55cqw;width:2.8cqw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 40%,#26304a,#0d1020 42%,#09090d 65%);box-shadow:0 0 0 1px #121214}
+.gesture{display:grid;place-items:center}
+.gesture:after{content:"";width:32%;height:1.2cqw;border-radius:5cqw;background:currentColor}
+.viewport{position:relative;overflow:hidden}
+iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:none;transform-origin:top left}
+.gallery{display:block;text-align:center;padding:clamp(16px,3.3dvh,42px) 20px 18px}
+h1{font:600 clamp(29px,4.7dvh,48px)/1.1 Fraunces,serif;letter-spacing:-.04em;margin:0}
+h1 em{font-weight:500;color:#ba1042}
+sup{font:650 .4em DM;vertical-align:top}
+p{margin:7px 0 clamp(18px,3dvh,36px);font-size:16px;color:#813450}
+section{display:flex;justify-content:center;gap:clamp(30px,4vw,72px)}
+.gallery [data-mode]{width:min(28vw,378px,max(252px,calc(40dvh - 28px)))}
+a{display:inline-flex;justify-content:center;align-items:center;color:inherit;font-weight:680;font-size:19px;letter-spacing:-.025em;text-decoration:none;gap:8px;min-height:44px;margin-top:10px;position:relative}
+a svg{color:#ba1042;width:18px}
+a:hover{color:#ba1042;text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #a40c38;outline-offset:3px}
+nav{display:none}
+@media(max-width:840px){
+ .gallery{padding:14px 10px 6px}
+ .gallery [data-mode]{width:min(386px,calc(100vw - 32px),max(282px,calc(49dvh - 90px)))}
+ h1{font-size:clamp(24px,6.7vw,32px)}
+ p{display:none}
+ nav{display:flex;justify-content:center;margin:6px auto 14px;gap:4px}
+ button{font:650 15px DM,sans-serif;color:inherit;cursor:pointer;padding:0 13px;height:44px;background:none;border:none;border-bottom:3px solid transparent}
+ button[aria-pressed=true]{color:#ba1042;border-color:currentColor}
+ a{font-size:16px;margin-top:4px}
+ a:before{content:"Open "}
+ a{gap:5px}
+}
+@media(max-width:540px){
+ body:not(.gallery) [data-mode]{width:min(calc(100vw - 22px),max(275px,calc(52dvh - 12px)))}
+ .phone{aspect-ratio: .52}
+ .gallery [data-mode]{width:min(calc(100vw - 28px),max(264px,calc(52dvh - 85px)))}
+}
+@media(max-height:710px) and (orientation:portrait){
+ .gallery{padding-top:4px}
+ .gallery h1{display:none}
+ nav{margin:0 auto 8px}
+}
